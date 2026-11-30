@@ -21,7 +21,7 @@ Perguntas do cliente:
 volume de vendas e os problemas encontrados?
 
 
-💻 BASE DE DADOS: https://drive.google.com/file/d/1z-gmh1ZDWd4QNHr4aPJIyzmOCmlp8FrV/view?usp=sharing
+💻 BASE DE DADOS: https://drive.google.com/drive/folders/12fFeMNVc_BqYeGV1RG38Q4tpsyuLC_uH?usp=sharing
 
 📊LINK DO PAINEL:
 
