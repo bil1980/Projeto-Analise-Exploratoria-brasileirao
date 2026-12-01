@@ -28,3 +28,7 @@ volume de vendas e os problemas encontrados?
 
 📊LINK DO PAINEL: [https://xf4miprtamzkt449598jtw.streamlit.app/](https://hkphb6yweanhi4b5spgtbv.streamlit.app/)
 
+
+O principal desafio foi transformar diferentes bases de dados em informações confiáveis e úteis para a análise. Esse processo exigiu atenção às regras de tratamento, integração e validação, além da colaboração entre os integrantes responsáveis pelas diferentes etapas do projeto.
+Além do estudo em cima dos datasets levando às decisões feitas pela frente 2.
+
