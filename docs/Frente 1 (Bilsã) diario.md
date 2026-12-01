@@ -1,39 +1,79 @@
-📒 Diário de Decisões — Projeto Análise Exploratória
+📒 Diário de Decisões — Projeto de Análise Exploratória
 
-Responsável: [Bilsã]
-Frente: 1
+Responsável: Bilsã
+Frente: 1 — Limpeza e Tratamento dos Dados
+Briefing: 3 — Gerência de Categorias de Produtos
 
-Utilizei a mesma estratégia de análise em todos os datasets, representado pelos codigos a seguir:
+1. Objetivo
 
+A Frente 1 teve como objetivo realizar a limpeza e o tratamento inicial dos datasets do projeto Olist, garantindo maior qualidade, consistência e confiabilidade dos dados utilizados nas etapas posteriores da análise exploratória.
 
+As decisões foram tomadas considerando a estrutura dos dados, a finalidade da análise e a necessidade de preservar informações relevantes para o briefing de Gerência de Categorias de Produtos.
 
+2. Decisões de limpeza e tratamento
 
-D1: Utilizei df.info(0) e df.describe para analise dos tipos das colunas e quantidade de linhas
+D1 — Padronização dos nomes das colunas
 
-D2: Utilizei o codigo abaixo para remover espacos inadequados,colocar todas as letras em minusculas e substituir espaços entre as palavras por "_".
+Foi realizada a padronização dos nomes das colunas de todos os datasets, removendo espaços desnecessários, convertendo letras para minúsculas e substituindo espaços entre palavras por underscores (_).
 
-D3: Na checagem das duplicatas, nenhum dataset apresentou duplicatas para possibilidade de tratamento.
+Justificativa: facilitar a manipulação dos dados, manter um padrão entre as tabelas e evitar problemas durante a utilização das colunas no Python.
 
-D4: Na parte dos nulos , no dataset "olist_order_items_dataset" não foi encontrado nenhuma linha com dados nulos.
-"olist_orders_dataset" apresentou 4.908 nulos somados;
-"olist_products_dataset" apresentou 2.448 nulos;
-e "olist_order_reviews_dataset" apresentou 144.903 nulos, destacando-se por ser o dataset com mais nulos dentre os demais.
+D2 — Remoção de duplicatas
 
-Foi decidido por minha parte, substituir valores nulos do tipo object e string para 'Nao informado' para identiicar explicitamente a ausência de informação. 
+Foi realizada a verificação de registros duplicados em cada tabela. As duplicatas identificadas foram removidas por meio do método drop_duplicates().
 
-Nas colunas numéricas, decidi não substituir os valores nulos automaticamente por "0", média ou mediana.
-Para as colunas numéricas (Integer e Float), optou-se por não realizar substituições automáticas. Essa decisão foi tomada porque preencher valores ausentes com zero, média ou mediana sem uma investigação prévia poderia distorcer os dados e gerar informações que não representam a realidade.
+A quantidade de registros duplicados encontrados e removidos foi contabilizada no log de execução.
 
-D6: Transformação dos tipos de colunas com data para date.
+Justificativa: evitar a repetição indevida de registros e possíveis distorções nos resultados das análises.
 
-D7: Checagem de numeros negativos, nenhum dataset apresentou valores negativos.
+D3 — Conversão de colunas de datas
 
-D8: Na análise de outliers, foi encontrado :
+As colunas que representam datas foram convertidas utilizando pd.to_datetime() com o parâmetro errors='coerce'.
 
-No total com todos os dataset foram encontrados : 61.072 outliers;
-olist orders: Não foi encontrado nenhum outlier.
-olist order items: Apresentou:34.545 outliers.
-Products: Apresentou 11.952 outliers.
-E order reviews: 14.575 outliers.
+Os valores que não puderam ser convertidos foram transformados em NaT, e suas quantidades foram contabilizadas no log.
 
-Após checagem de outliers e análise dos datasets, foi decidido manter os outliers identificados, uma vez que, após a análise, verificou-se que esses valores representam características reais dos dados, não indicando necessariamente erros ou inconsistências. Dessa forma, sua preservação evita a perda de informações relevantes e mantém a integridade da base de dados.
+Justificativa: garantir que as datas fossem reconhecidas corretamente pelo Pandas, permitindo análises temporais e operações envolvendo períodos.
+
+D4 — Tratamento de valores nulos em colunas textuais
+
+Os valores ausentes em colunas do tipo texto foram preenchidos com 'Não informado', com exceção das categorias de produtos, que receberam um tratamento específico descrito na decisão L6.
+
+Justificativa: identificar explicitamente a ausência de informações sem excluir registros que ainda poderiam ser relevantes para a análise.
+
+D5 — Seleção de pedidos entregues
+
+Foram mantidos na análise apenas os pedidos que apresentam status de entrega concluída, data de entrega preenchida e data estimada de entrega preenchida.
+
+Justificativa: garantir que a análise considere pedidos efetivamente entregues e que possuam informações suficientes para avaliar aspectos relacionados à entrega e ao desempenho dos produtos.
+
+D6 — Remoção de itens sem categoria de produto
+
+Os itens que não apresentavam categoria de produto identificada foram removidos da base utilizada na análise.
+
+A quantidade de registros removidos e a receita correspondente foram contabilizadas no log de execução.
+
+Justificativa: como o objetivo do projeto é realizar uma análise voltada à gerência de categorias de produtos, a ausência dessa informação impossibilita a classificação adequada dos itens e pode comprometer as análises por categoria.
+
+D7 — Tratamento de avaliações repetidas por pedido
+
+Quando um mesmo pedido apresentava mais de uma avaliação, foi mantida somente a avaliação mais recente.
+
+A quantidade de pedidos que apresentavam avaliações múltiplas foi registrada no log.
+
+Justificativa: evitar que um mesmo pedido tenha peso excessivo nas análises de avaliações, mantendo uma única avaliação representativa por pedido.
+
+D8 — Investigação de outliers
+
+Foram analisados possíveis outliers nas colunas relacionadas a preços, fretes e dimensões dos produtos.
+
+Os valores identificados foram contabilizados e sinalizados, mas não foram removidos automaticamente.
+
+Justificativa: os valores extremos podem representar características reais dos produtos e das operações comerciais. A remoção automática poderia causar perda de informações relevantes e prejudicar os resultados da análise.
+
+D9 — Valores ausentes em dimensões e peso dos produtos
+
+Os valores ausentes nas colunas de dimensões e peso dos produtos foram mantidos, sem substituição automática por zero, média ou mediana.
+
+Consequentemente, o volume dos produtos que apresentam dimensões ausentes permaneceu vazio.
+
+Justificativa: preencher essas informações sem conhecimento dos valores reais poderia gerar medidas incorretas e comprometer análises relacionadas às características físicas dos produtos.
