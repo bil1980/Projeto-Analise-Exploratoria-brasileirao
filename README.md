@@ -26,9 +26,5 @@ volume de vendas e os problemas encontrados?
 
 💻 BASE DE DADOS: https://drive.google.com/drive/folders/12fFeMNVc_BqYeGV1RG38Q4tpsyuLC_uH?usp=sharing
 
-📊LINK DO PAINEL:
-## Acesso ao Dashboard
+📊LINK DO PAINEL: https://xf4miprtamzkt449598jtw.streamlit.app/
 
-O painel interativo do projeto está publicado no Streamlit Community Cloud.
-
-**Acesse aqui:** https://xf4miprtamzkt449598jtw.streamlit.app/
