@@ -26,5 +26,5 @@ volume de vendas e os problemas encontrados?
 
 💻 BASE DE DADOS: https://drive.google.com/drive/folders/12fFeMNVc_BqYeGV1RG38Q4tpsyuLC_uH?usp=sharing
 
-📊LINK DO PAINEL: https://xf4miprtamzkt449598jtw.streamlit.app/
+📊LINK DO PAINEL: [https://xf4miprtamzkt449598jtw.streamlit.app/](https://hkphb6yweanhi4b5spgtbv.streamlit.app/)
 
