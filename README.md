@@ -4,8 +4,11 @@ Trabalho da heloisa final 4º periodo
 👨 INTEGRANTES  e as Frentes de cada:
 
 Bilsã: Frente 1
+
 Késsedy: Frente 2
+
 Ismael: Frente 3
+
 Guilherme Edilson: Frente 4
 
 
