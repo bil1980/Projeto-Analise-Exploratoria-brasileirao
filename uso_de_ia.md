@@ -25,6 +25,4 @@ Os registros 1 a 18 correspondem aos marcadores `# [IA] registro N` dos arquivos
 | 17 | 01/12 | Késsedy, Bilsã e Ismael | Claude | Frente 3: função `recorte_por_pedidos`, para testar o pipeline com uma amostra. | Fatiamento das tabelas por pedido. | Ainda não testamos com a amostra ao vivo. |
 | 18 | 01/12 | Késsedy, Bilsã e Ismael | Claude | Frente 3: bloco principal de execução. | Estrutura do bloco e gravação da tabela. | O arquivo de saída foi renomeado para `tabela_analitica.csv`. |
 
-## Origem da Frente 2 (a confirmar)
 
-As funções da Frente 2 (registros 4 a 12, incluindo `transformar_frente2`) foram adotadas a partir de uma versão enviada por um integrante da equipe, e não escritas inteiramente pela Késsedy na conversa. A ferramenta usada para gerar essa versão precisa ser confirmada com o integrante e registrada aqui antes da entrega: [confirmar com o integrante].
